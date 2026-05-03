@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tug of War – ទាញព្រ័ត្រ</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .char {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      display: inline-block;
+    }
+    .char-flip {
+      transform: scaleX(-1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="#" onclick="showAbout()">About</a>
+        <a href="#" onclick="showComment()">Comment</a>
+        <a href="#" id="resetMenuBtn">Reset Game</a>
+        <a href="#" id="settingsMenuBtn">Settings</a>
+      </div>
+    </div>
+    <h1 class="app-title">Tug of War – ទាញព្រ័ត្រ</h1>
+    <span class="app-version">Version 1.0</span>
+  </header>
+
+  <!-- MAIN GAME AREA -->
+  <main class="game-container">
+
+    <!-- TEAM 1 PANEL -->
+    <section class="team-panel team1-panel" id="team1Panel">
+      <button class="team-btn team1-btn" id="team1Btn">Team 1</button>
+      <div class="question-box" id="team1Question">6 + 2 = ?</div>
+      <div class="answer-display" id="team1Display">8</div>
+      <div class="numpad" id="team1Numpad">
+        <button class="num-btn" onclick="pressNum('team1','1')">1</button>
+        <button class="num-btn" onclick="pressNum('team1','2')">2</button>
+        <button class="num-btn" onclick="pressNum('team1','3')">3</button>
+        <button class="num-btn" onclick="pressNum('team1','4')">4</button>
+        <button class="num-btn" onclick="pressNum('team1','5')">5</button>
+        <button class="num-btn" onclick="pressNum('team1','6')">6</button>
+        <button class="num-btn" onclick="pressNum('team1','7')">7</button>
+        <button class="num-btn" onclick="pressNum('team1','8')">8</button>
+        <button class="num-btn" onclick="pressNum('team1','9')">9</button>
+        <button class="num-btn clear-btn" onclick="clearAnswer('team1')">✕</button>
+        <button class="num-btn" onclick="pressNum('team1','0')">0</button>
+        <button class="num-btn submit-btn" onclick="submitAnswer('team1')">✓</button>
+      </div>
+    </section>
+
+    <!-- CENTER DISPLAY -->
+    <section class="center-display">
+      <div class="center-header">
+        <span class="winner-label" id="winner1Label">WINNER <span class="winner-num">01</span></span>
+        <div class="timer-box">
+          <span id="timerDisplay">00:00:00</span>
+        </div>
+        <span class="winner-label red" id="winner2Label">WINNER <span class="winner-num">02</span></span>
+      </div>
+
+      <!-- Tug of War Arena -->
+      <div class="arena">
+        <div class="rope-container">
+          <div class="rope" id="rope"></div>
+          <div class="rope-marker" id="ropeMarker"></div>
+        </div>
+        <div class="tug-scene" id="tugScene">
+          <!-- Trophy in center -->
+          <div class="trophy-center" id="trophyCenter">
+            <img class="trophy" id="trophy" src="assets/trophy.svg" alt="Trophy">
+          </div>
+        </div>
+      </div>
+
+      <div class="score-display">
+        <div class="score-block team1-score">
+          <div class="score-title">Team 1</div>
+          <div class="score-num" id="score1">0</div>
+        </div>
+        <div class="score-divider">VS</div>
+        <div class="score-block team2-score">
+          <div class="score-title">Team 2</div>
+          <div class="score-num" id="score2">0</div>
+        </div>
+      </div>
+
+      <div class="center-footer">@PanhaRath</div>
+    </section>
+
+    <!-- TEAM 2 PANEL -->
+    <section class="team-panel team2-panel" id="team2Panel">
+      <button class="team-btn team2-btn" id="team2Btn">Team 2</button>
+      <div class="question-box" id="team2Question">6 + 2 = ?</div>
+      <div class="answer-display" id="team2Display">8</div>
+      <div class="numpad" id="team2Numpad">
+        <button class="num-btn" onclick="pressNum('team2','1')">1</button>
+        <button class="num-btn" onclick="pressNum('team2','2')">2</button>
+        <button class="num-btn" onclick="pressNum('team2','3')">3</button>
+        <button class="num-btn" onclick="pressNum('team2','4')">4</button>
+        <button class="num-btn" onclick="pressNum('team2','5')">5</button>
+        <button class="num-btn" onclick="pressNum('team2','6')">6</button>
+        <button class="num-btn" onclick="pressNum('team2','7')">7</button>
+        <button class="num-btn" onclick="pressNum('team2','8')">8</button>
+        <button class="num-btn" onclick="pressNum('team2','9')">9</button>
+        <button class="num-btn clear-btn" onclick="clearAnswer('team2')">✕</button>
+        <button class="num-btn" onclick="pressNum('team2','0')">0</button>
+        <button class="num-btn submit-btn" onclick="submitAnswer('team2')">✓</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- WINNER OVERLAY -->
+  <div class="winner-overlay" id="winnerOverlay">
+    <div class="winner-card">
+      <div class="winner-trophy">🏆</div>
+      <div class="winner-title">WINNER!</div>
+      <div class="winner-team" id="winnerTeamName">Team 1</div>
+      <button class="play-again-btn" onclick="resetGame()">Play Again</button>
+    </div>
+  </div>
+
+  <!-- ABOUT MODAL -->
+  <div class="modal-overlay" id="aboutModal">
+    <div class="modal-card">
+      <h2>About</h2>
+      <p>Calculator Tug of War – ទាញព្រ័ត្រ</p>
+      <p>A two-player math battle game. Solve equations faster than your opponent to pull the rope your way!</p>
+      <p>Version 1.0 · @PanhaRath</p>
+      <button onclick="closeModal('aboutModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- COMMENT MODAL -->
+  <div class="modal-overlay" id="commentModal">
+    <div class="modal-card">
+      <h2>Comment</h2>
+      <textarea id="commentText" placeholder="Write your comment here..."></textarea>
+      <button onclick="closeModal('commentModal')">Submit</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-card">
+      <h2>Settings</h2>
+      <label>Rounds to Win:
+        <select id="roundsSelect">
+          <option value="3">3</option>
+          <option value="5" selected>5</option>
+          <option value="7">7</option>
+          <option value="10">10</option>
+        </select>
+      </label>
+      <label>Difficulty:
+        <select id="difficultySelect">
+          <option value="easy">Easy (1–10)</option>
+          <option value="medium" selected>Medium (1–50)</option>
+          <option value="hard">Hard (1–100)</option>
+        </select>
+      </label>
+      <label>Operations:
+        <select id="opsSelect">
+          <option value="add">+ Only</option>
+          <option value="addSub" selected>+ and −</option>
+          <option value="all">+ − × ÷</option>
+        </select>
+      </label>
+      <button onclick="applySettings()">Apply</button>
+      <button onclick="closeModal('settingsModal')">Cancel</button>
+    </div>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
